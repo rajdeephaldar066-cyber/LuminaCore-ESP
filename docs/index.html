@@ -320,7 +320,7 @@ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:en
 <div class="boundary-grid">
 <article><span class="boundary-mark">01</span><h3>Motion is not fall detection</h3><p>The PIR sensor reports movement. It cannot identify why someone moved, determine whether a fall occurred or provide clinical monitoring.</p></article>
 <article><span class="boundary-mark">02</span><h3>Threshold is not auto-dimming</h3><p>The APDS-9930 is sampled after motion in Sleep. The current firmware does not continuously adapt brightness to ambient lux.</p></article>
-<article><span class="boundary-mark">03</span><h3>Software current is not protection</h3><p>The FastLED current setting estimates output scaling. A correctly rated converter, BMS, fuse, wiring and thermal design remain separate hardware requirements.</p></article>
+<article><span class="boundary-mark">03</span><h3>Software current limiting is not hardware protection</h3><p>FastLED's current setting controls software output scaling; it is not a physical current limiter. LuminaCore uses a correctly rated buck-boost converter and a battery management system (BMS). Firmware low-voltage shutdown is implemented; a separate MOSFET-based manual hard battery cutoff is not.</p></article>
 <article><span class="boundary-mark">04</span><h3>Emergency has a power limit</h3><p>The Emergency state commands red at full output, but the hard battery cutoff can still take the system into deep sleep.</p></article>
 </div>
 <p class="note">LuminaCore is an assistive-lighting project. It is not a medical device, a fall detector or a substitute for appropriate nighttime safety measures.</p>
